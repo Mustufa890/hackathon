@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PitchMate – AI Idea Chatbot</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #1b2735, #090a0f);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .chat-container {
+      width: 90%;
+      max-width: 500px;
+      height: 80vh;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .chat-header {
+      padding: 20px;
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .message {
+      padding: 10px 15px;
+      border-radius: 15px;
+      max-width: 80%;
+      line-height: 1.4;
+    }
+
+    .user-msg {
+      background: #00c6ff;
+      align-self: flex-end;
+      color: #fff;
+      border-bottom-right-radius: 0;
+    }
+
+    .bot-msg {
+      background: rgba(255, 255, 255, 0.1);
+      align-self: flex-start;
+      border-bottom-left-radius: 0;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      outline: none;
+    }
+
+    button {
+      margin-left: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    ::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">💡 PitchMate AI</div>
+    <div class="chat-box" id="chat-box">
+      <div class="bot-msg message">
+        👋 Hi! I'm PitchMate — your AI idea partner. Tell me what kind of startup idea you have, and I’ll help you pitch it creatively!
+      </div>
+    </div>
+    <div class="chat-input">
+      <input id="user-input" type="text" placeholder="Type your idea..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chat-box");
+    const input = document.getElementById("user-input");
+
+    function sendMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+
+      // Add user message
+      const userMsg = document.createElement("div");
+      userMsg.className = "message user-msg";
+      userMsg.textContent = text;
+      chatBox.appendChild(userMsg);
+      input.value = "";
+
+      // Simulate AI response
+      setTimeout(() => {
+        const botMsg = document.createElement("div");
+        botMsg.className = "message bot-msg";
+        botMsg.textContent = generatePitch(text);
+        chatBox.appendChild(botMsg);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 700);
+    }
+
+    function generatePitch(idea) {
+      const responses = [
+        `🔥 Wow! "${idea}" sounds innovative! Imagine turning it into a platform where users can easily connect, share, and grow together.`,
+        `💡 "${idea}" could be the next big startup! You can position it as a tool that saves time, boosts productivity, and inspires creativity.`,
+        `🚀 Love that! "${idea}" has real potential. Maybe you can pitch it as “Making life smarter, one idea at a time.”`,
+        `✨ "${idea}" — unique concept! Try framing it as a lifestyle-changing innovation powered by smart technology.`,
+      ];
+      return responses[Math.floor(Math.random() * responses.length)];
+    }
+  </script>
+</body>
+</html>
